@@ -1,0 +1,25 @@
+# Environment variables (never commit real secrets)
+.env
+.env.local
+.env.*.local
+assistant/.env
+assistant/.env.local
+assistant/.env.*.local
+
+# Keep example template tracked
+!.env.example
+!assistant/.env.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Next.js / Node build artifacts
+assistant/node_modules/
+assistant/.next/
+assistant/out/
+assistant/build/
+assistant/*.tsbuildinfo
+.vercel/

@@ -1,0 +1,639 @@
+{
+  "dataset_name": "original",
+  "statistics": {
+    "dataset_name": "original",
+    "file_path": "C:\\SRIRAM\\BTECH IARE\\PROJECTS\\ADAPTIVE DATASET CHALLENGE\\TeluguTech-AI\\datasets\\original\\telugu_eng_cs_instructions.jsonl",
+    "record_counts": {
+      "total_lines": 1000,
+      "valid_json_records": 1000,
+      "invalid_json_records": 0,
+      "valid_json_rate": 1.0,
+      "missing_or_empty_prompts": 0,
+      "missing_or_empty_completions": 0,
+      "non_empty_prompt_rate": 1.0,
+      "non_empty_completion_rate": 1.0,
+      "parse_errors": []
+    },
+    "schema_and_fields": {
+      "prompt_fields_detected": {
+        "enhanced_prompt": 1000
+      },
+      "completion_fields_detected": {
+        "enhanced_completion": 1000
+      },
+      "all_fields": {
+        "enhanced_prompt": {
+          "present_count": 1000,
+          "non_empty_count": 1000,
+          "types": {
+            "str": 1000
+          }
+        },
+        "enhanced_completion": {
+          "present_count": 1000,
+          "non_empty_count": 1000,
+          "types": {
+            "str": 1000
+          }
+        }
+      }
+    },
+    "length_statistics": {
+      "prompt_chars": {
+        "count": 1000,
+        "min": 79,
+        "max": 12606,
+        "mean": 221.27,
+        "median": 182.0,
+        "std": 404.15,
+        "p10": 112.0,
+        "p25": 134.0,
+        "p75": 257.5,
+        "p90": 347.0
+      },
+      "prompt_words": {
+        "count": 1000,
+        "min": 12,
+        "max": 1403,
+        "mean": 31.42,
+        "median": 25.0,
+        "std": 45.92,
+        "p10": 16.0,
+        "p25": 19.0,
+        "p75": 38.0,
+        "p90": 51.0
+      },
+      "completion_chars": {
+        "count": 1000,
+        "min": 1118,
+        "max": 9737,
+        "mean": 5541.67,
+        "median": 5781.5,
+        "std": 1744.69,
+        "p10": 2880.6,
+        "p25": 4385.0,
+        "p75": 6815.75,
+        "p90": 7621.2
+      },
+      "completion_words": {
+        "count": 1000,
+        "min": 147,
+        "max": 1374,
+        "mean": 779.41,
+        "median": 822.0,
+        "std": 249.11,
+        "p10": 395.0,
+        "p25": 605.75,
+        "p75": 968.0,
+        "p90": 1073.0
+      },
+      "completion_length_buckets": {
+        "6000+ (excessively long)": 447,
+        "1500-2999 (moderate)": 102,
+        "3000-4499 (detailed)": 155,
+        "4500-5999 (long)": 292,
+        "500-1499 (concise)": 4
+      }
+    },
+    "topic_distribution": {
+      "taxonomy_topic_count": 10,
+      "covered_taxonomy_topics": 10,
+      "normalized_topic_entropy": 0.6706,
+      "primary_topic_counts": {
+        "Programming & Languages": 352,
+        "AI, ML & Data Science": 275,
+        "Databases & SQL": 208,
+        "Data Structures & Algorithms": 99,
+        "OS, Systems & Networking": 27,
+        "Cloud, DevOps & MLOps": 11,
+        "Web & API Development": 9,
+        "CS Math & Theory": 7,
+        "Software Engineering & Testing": 5,
+        "Other / General Tech": 5,
+        "Security & Cryptography": 2
+      },
+      "multi_label_topic_counts": {
+        "Programming & Languages": 808,
+        "Databases & SQL": 388,
+        "OS, Systems & Networking": 346,
+        "AI, ML & Data Science": 316,
+        "Data Structures & Algorithms": 316,
+        "Software Engineering & Testing": 80,
+        "CS Math & Theory": 69,
+        "Web & API Development": 66,
+        "Cloud, DevOps & MLOps": 54,
+        "Security & Cryptography": 25,
+        "Other / General Tech": 5
+      }
+    },
+    "metadata_analysis": {
+      "records_with_extra_metadata": 0,
+      "records_with_extra_metadata_rate": 0.0,
+      "avg_extra_metadata_fields": 0.0,
+      "extra_field_counts": {},
+      "persona_domain_distribution": {},
+      "checklist_score_summary": null
+    }
+  },
+  "language_analysis": {
+    "prompt_language_distribution": {
+      "bilingual_telugu_english": 624,
+      "english_only": 179,
+      "tenglish_romanized": 108,
+      "telugu_dominant": 84,
+      "english_dominant_with_minimal_telugu": 5
+    },
+    "completion_language_distribution": {
+      "bilingual_telugu_english": 950,
+      "tenglish_romanized": 35,
+      "english_dominant_with_minimal_telugu": 7,
+      "telugu_dominant": 7,
+      "english_only": 1
+    },
+    "prompt_char_share": {
+      "telugu_pct": 38.05,
+      "english_latin_pct": 61.77,
+      "other_pct": 0.18
+    },
+    "completion_char_share": {
+      "telugu_pct": 45.04,
+      "english_latin_pct": 54.96,
+      "other_pct": 0.01
+    },
+    "completion_telugu_presence_rate": 0.964,
+    "completion_english_presence_rate": 1.0,
+    "bilingual_consistency_count": 945,
+    "bilingual_consistency_rate": 0.945,
+    "unintended_content_and_encoding": {
+      "prompt_ufffd_records": 0,
+      "completion_ufffd_records": 5,
+      "prompt_unintended_script_records": 9,
+      "completion_unintended_script_records": 67,
+      "any_defect_records": 77,
+      "clean_script_rate": 0.923,
+      "prompt_unintended_scripts_doc_counts": {
+        "LATIN": 6,
+        "CJK": 1,
+        "Devanagari": 1,
+        "Arabic": 1,
+        "Tamil": 1
+      },
+      "completion_unintended_scripts_doc_counts": {
+        "CJK": 17,
+        "Devanagari": 14,
+        "Cyrillic": 14,
+        "Tamil": 7,
+        "Arabic": 5,
+        "Bengali": 4,
+        "GREEK": 2,
+        "LATIN": 2,
+        "Malayalam": 2,
+        "Kannada": 1,
+        "Gurmukhi": 1,
+        "Hebrew": 1,
+        "Thai": 1,
+        "Gujarati": 1,
+        "Hangul": 1
+      },
+      "sample_flagged_records": [
+        {
+          "line_number": 5,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "CJK": 3
+          }
+        },
+        {
+          "line_number": 21,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "GREEK": 2,
+            "Devanagari": 1
+          }
+        },
+        {
+          "line_number": 22,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Cyrillic": 6
+          }
+        },
+        {
+          "line_number": 27,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Cyrillic": 2
+          }
+        },
+        {
+          "line_number": 51,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Tamil": 2
+          }
+        },
+        {
+          "line_number": 65,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 69,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {}
+        },
+        {
+          "line_number": 75,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "CJK": 4
+          }
+        },
+        {
+          "line_number": 81,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "CJK": 2
+          }
+        },
+        {
+          "line_number": 98,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {
+            "LATIN": 10
+          },
+          "completion_unintended_scripts": {
+            "LATIN": 103
+          }
+        },
+        {
+          "line_number": 112,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Kannada": 1
+          }
+        },
+        {
+          "line_number": 123,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 106,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {}
+        },
+        {
+          "line_number": 144,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "CJK": 2
+          }
+        },
+        {
+          "line_number": 155,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "CJK": 3
+          }
+        },
+        {
+          "line_number": 169,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Cyrillic": 6
+          }
+        },
+        {
+          "line_number": 179,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "CJK": 1
+          }
+        }
+      ]
+    }
+  },
+  "duplicate_analysis": {
+    "prompts": {
+      "evaluated_non_empty_count": 1000,
+      "total_records": 1000,
+      "exact_unique_count": 1000,
+      "exact_duplicate_count": 0,
+      "exact_duplicate_rate": 0.0,
+      "exact_uniqueness_rate": 1.0,
+      "normalized_unique_count": 1000,
+      "normalized_duplicate_count": 0,
+      "normalized_duplicate_rate": 0.0,
+      "normalized_uniqueness_rate": 1.0,
+      "near_duplicate_pair_count": 1,
+      "sample_exact_duplicates": [],
+      "sample_normalized_duplicates": [],
+      "sample_near_duplicate_pairs": [
+        {
+          "line_a": 96,
+          "line_b": 133,
+          "jaccard_similarity": 0.8421
+        }
+      ]
+    },
+    "completions": {
+      "evaluated_non_empty_count": 1000,
+      "total_records": 1000,
+      "exact_unique_count": 1000,
+      "exact_duplicate_count": 0,
+      "exact_duplicate_rate": 0.0,
+      "exact_uniqueness_rate": 1.0,
+      "normalized_unique_count": 1000,
+      "normalized_duplicate_count": 0,
+      "normalized_duplicate_rate": 0.0,
+      "normalized_uniqueness_rate": 1.0,
+      "near_duplicate_pair_count": 0,
+      "sample_exact_duplicates": [],
+      "sample_normalized_duplicates": [],
+      "sample_near_duplicate_pairs": []
+    }
+  },
+  "quality_checks": {
+    "disclaimer": "Automated quality checks evaluate structural completeness, Unicode script cleanliness, repetition, lexical relevance, verbosity thresholds, and code block formatting. They do NOT establish technical or factual accuracy; manual domain-expert review is required.",
+    "thresholds": {
+      "short_completion_chars": 150,
+      "excessive_length_chars": 4500,
+      "very_excessive_length_chars": 6000,
+      "low_relevance_recall_threshold": 0.2
+    },
+    "language_consistency": {
+      "bilingual_consistent_records": 945,
+      "bilingual_consistency_rate": 0.945,
+      "unintended_script_or_ufffd_records": 77,
+      "unintended_script_or_ufffd_rate": 0.077
+    },
+    "completeness_and_structure": {
+      "incomplete_answer_records": 0,
+      "incomplete_answer_rate": 0.0,
+      "incomplete_reasons": {},
+      "repetitive_content_records": 75,
+      "repetitive_content_rate": 0.075,
+      "structurally_clean_records": 925,
+      "structural_cleanliness_rate": 0.925
+    },
+    "length_and_verbosity": {
+      "excessively_lengthy_records": 739,
+      "excessively_lengthy_rate": 0.739,
+      "very_excessively_lengthy_records": 446,
+      "very_excessively_lengthy_rate": 0.446
+    },
+    "prompt_completion_relevance": {
+      "method": "Prompt non-stopword lexical term recall in completion",
+      "evaluable_records": 1000,
+      "mean_lexical_recall": 0.6892,
+      "low_relevance_records": 2,
+      "relevance_pass_rate": 0.998
+    },
+    "code_snippets_and_formatting": {
+      "records_with_fenced_code": 928,
+      "fenced_code_presence_rate": 0.928,
+      "records_with_any_code": 947,
+      "any_code_presence_rate": 0.947,
+      "total_fenced_blocks": 1704,
+      "language_tagged_block_rate": 0.9912,
+      "unclosed_fence_records": 0,
+      "code_format_clean_among_fenced_rate": 0.9871
+    },
+    "manual_review_flags_sample": [
+      {
+        "line_number": 5,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "SQLలో 'TRIGGERS' ఉపయోగం ఏమిటి? డేటా మార్పులకు ప్రతిస్పందనగా ఇవి ఎలా పనిచేస్తాయి? దయచేసి Telugu మరియు Englishలో వివరణాత్మ",
+        "completion_length": 6611
+      },
+      {
+        "line_number": 7,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "నేను Python నేర్చుకుంటున్న కొత్త విద్యార్థిని. Variables అంటే ఏమిటి? ఒక ఉదాహరణకు name = \"Venugopal\" అని రాస్తే దాని అర్థ",
+        "completion_length": 2162
+      },
+      {
+        "line_number": 19,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "I am a beginner engineering student confused about SQL Joins. Can you explain the difference between INNER JOIN, LEFT JO",
+        "completion_length": 6178
+      },
+      {
+        "line_number": 21,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "Artificial Intelligenceలో 'Natural Language Processing (NLP)' అంటే ఏమిటి? దీనిని సరళమైన ఇంగ్లీష్ మరియు తెలుగులో వివరించి",
+        "completion_length": 4729
+      },
+      {
+        "line_number": 22,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "What is Time Complexity in Algorithms? టైమ్ కాంప్లెక్సిటీ అంటే ఏమిటి మరియు దీనిని Big O notation లో ఎలా సూచిస్తారు?",
+        "completion_length": 6770
+      },
+      {
+        "line_number": 26,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "What are Aggregate Functions in SQL? సమ్ (SUM), యావరేజ్ (AVG), కౌంట్ (COUNT) వంటి అగ్రిగేట్ ఫంక్షన్ల గురించి వివరించండి.",
+        "completion_length": 6794
+      },
+      {
+        "line_number": 27,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "Explain the 'DELETE' vs 'TRUNCATE' commands in SQL. SQL లో DELETE మరియు TRUNCATE కమాండ్ల మధ్య తేడా ఏమిటి?",
+        "completion_length": 7123
+      },
+      {
+        "line_number": 41,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "What is the use of the 'lambda' function in Python? పైథాన్‌లో లాంబ్డా ఫంక్షన్స్ అంటే ఏమిటి? ఒక ఉదాహరణ ఇవ్వండి.",
+        "completion_length": 4285
+      },
+      {
+        "line_number": 50,
+        "issues": [
+          "code_formatting_warning"
+        ],
+        "prompt_preview": "Java లో 'Constructor' అంటే ఏమిటి? Default constructor మరియు Parameterized constructor మధ్య తేడాను ఉదాహరణతో వివరించండి.",
+        "completion_length": 7169
+      },
+      {
+        "line_number": 51,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "What is an Expert System in Artificial Intelligence? ఎక్స్‌పర్ట్ సిస్టమ్ అంటే ఏమిటో మరియు అది ఎలా పనిచేస్తుందో వివరించండ",
+        "completion_length": 8378
+      },
+      {
+        "line_number": 65,
+        "issues": [
+          "unintended_script_or_ufffd",
+          "repetitive_content"
+        ],
+        "prompt_preview": "What is a Confusion Matrix and how is it used to evaluate a model? కన్ఫ్యూజన్ మ్యాట్రిక్స్ అంటే ఏమిటి మరియు దీనిని మోడల్",
+        "completion_length": 8887
+      },
+      {
+        "line_number": 71,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "What are Python dictionaries? పైథాన్ డిక్షనరీల గురించి వివరించి, వాటిని ఎలా ఉపయోగించాలో చూపండి.",
+        "completion_length": 5957
+      },
+      {
+        "line_number": 75,
+        "issues": [
+          "unintended_script_or_ufffd",
+          "code_formatting_warning"
+        ],
+        "prompt_preview": "Explain the difference between 'this' and 'super' keywords in Java. జావాలో 'this' మరియు 'super' కీవర్డ్ల మధ్య తేడాలను వి",
+        "completion_length": 8009
+      },
+      {
+        "line_number": 81,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "Algorithmsలో 'Binary Search' ఎలా పనిచేస్తుంది మరియు దీనికి ఏమి కావాలి? దీనిని సరళమైన ఇంగ్లీష్ మరియు తెలుగులో వివరించి, ఒ",
+        "completion_length": 6747
+      },
+      {
+        "line_number": 88,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "What is an Epoch, Batch Size, and Iteration in Deep Learning? ఎపోక్, బ్యాచ్ సైజ్ మరియు ఇటరేషన్ల మధ్య తేడాలను వివరించండి.",
+        "completion_length": 8125
+      },
+      {
+        "line_number": 97,
+        "issues": [
+          "repetitive_content",
+          "code_formatting_warning"
+        ],
+        "prompt_preview": "What is 'Static Binding' in Java? Java లో Static Binding అంటే ఏమిటి? దీనికి ఉదాహరణ ఇవ్వండి.",
+        "completion_length": 5381
+      },
+      {
+        "line_number": 98,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "Django lo database ni manage chēyadaniki 'makemigrations' mariyu 'migrate' anē command lu enduku rendu separate ga unnāy",
+        "completion_length": 5299
+      },
+      {
+        "line_number": 105,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "SQLలో 'GROUP BY' క్లాజ్ ఉపయోగం ఏమిటి? ఇది ఎప్పుడు అవసరమవుతుంది? దీనికి సంబంధించిన ఒక సరళమైన ఉదాహరణను తీసుకుని, Telugu మర",
+        "completion_length": 6978
+      },
+      {
+        "line_number": 112,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "Supervised మరియు unsupervised learning మధ్య తేడా ఏమిటో simple English మరియు natural Teluguలో వివరించండి. రుణం చెల్లించకప",
+        "completion_length": 3067
+      },
+      {
+        "line_number": 123,
+        "issues": [
+          "unintended_script_or_ufffd",
+          "repetitive_content"
+        ],
+        "prompt_preview": "What is Overfitting in Machine Learning and how can we prevent it? మెషీన్ లెర్నింగ్‌లో ఓవర్ ఫిట్టింగ్ అంటే ఏమిటి మరియు ద",
+        "completion_length": 6465
+      },
+      {
+        "line_number": 144,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "Timsort అంటే ఏమిటి? ఇది Python లో ఎందుకు default sorting algorithm గా ఉంది? ఇది Merge sort మరియు Insertion sort లక్షణాలన",
+        "completion_length": 4616
+      },
+      {
+        "line_number": 155,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "Algorithms lo 'Recursion' ante emiti? Idi eppudu use cheyalo, mariyu base case eppudu avsaralo simple English mariyu Tel",
+        "completion_length": 6953
+      },
+      {
+        "line_number": 157,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "K-Means clustering ను ఉపయోగించేటప్పుడు తరచుగా జరిగే మూడు సాధారణ తప్పులు (common mistakes) ఏమిటి? ఉదాహరణకు, data scaling ",
+        "completion_length": 5192
+      },
+      {
+        "line_number": 166,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "Can you explain the step-by-step process of Sentiment Analysis using the coffee shop review example: \"The coffee was inc",
+        "completion_length": 4995
+      },
+      {
+        "line_number": 169,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "SQLలో 'CROSS JOIN' అంటే ఏమిటి? ఇది ఇతర జాయిన్స్ నుండి ఎలా భిన్నంగా ఉంటుంది? దయచేసి Telugu మరియు Englishలో సరళమైన వివరణ ఇ",
+        "completion_length": 4959
+      }
+    ]
+  },
+  "evaluation_scores": {
+    "dataset_completeness": 100.0,
+    "prompt_uniqueness": 100.0,
+    "completion_uniqueness": 100.0,
+    "language_consistency": 93.62,
+    "answer_length_adequacy": 68.92,
+    "topic_coverage": 83.53,
+    "metadata_availability": 0.0,
+    "overall_quality_indicator": 92.91
+  }
+}

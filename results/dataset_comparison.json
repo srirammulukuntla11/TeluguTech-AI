@@ -1,0 +1,317 @@
+{
+  "disclaimer": "Automated metrics only; technical and pedagogical accuracy require manual verification.",
+  "formula_documentation": {
+    "dataset_completeness": {
+      "formula": "100 * (0.4 * valid_json_rate + 0.3 * non_empty_prompt_rate + 0.3 * non_empty_completion_rate)",
+      "limitation": "Measures structural presence of non-empty text, not answer usefulness."
+    },
+    "prompt_uniqueness": {
+      "formula": "100 * (1 - normalized_duplicate_prompt_rate)",
+      "limitation": "Normalized matching collapses case/whitespace; near-duplicates (>=0.80 Jaccard) are tracked separately."
+    },
+    "completion_uniqueness": {
+      "formula": "100 * (1 - normalized_duplicate_completion_rate)",
+      "limitation": "Measures surface uniqueness across completions, not conceptual diversity."
+    },
+    "language_consistency": {
+      "formula": "100 * (0.6 * bilingual_consistency_rate + 0.4 * clean_script_rate)",
+      "limitation": "Bilingual consistency checks 5%-85% Telugu script ratio + Latin technical terms and zero U+FFFD; does not check Telugu grammar quality."
+    },
+    "answer_length_adequacy": {
+      "formula": "Mean per-record piecewise score * 100: 1.0 in [800, 4000] chars; linear ramp 0->1 over [200, 800); linear decay 1->0.3 over (4000, 8000]; 0.2 if >8000.",
+      "limitation": "Length band is heuristic for beginner CS study guides; complex topics may legitimately need >4000 chars."
+    },
+    "topic_coverage": {
+      "formula": "100 * (0.5 * (covered_taxonomy_topics / total_taxonomy_topics) + 0.5 * normalized_shannon_entropy)",
+      "limitation": "Keyword-based taxonomy applied identically to both datasets; misses concepts phrased solely with out-of-vocabulary terms."
+    },
+    "metadata_availability": {
+      "formula": "100 * (0.7 * records_with_extra_metadata_rate + 0.3 * min(avg_extra_metadata_fields / 3.0, 1.0))",
+      "limitation": "Reflects dataset schema instrumentation (e.g., persona/checklist fields), NOT answer quality."
+    },
+    "overall_quality_indicator": {
+      "formula": "0.20 * completeness + 0.15 * ((prompt_uniqueness + completion_uniqueness)/2) + 0.20 * language_consistency + 0.15 * answer_length_adequacy + 0.15 * (relevance_pass_rate * 100) + 0.15 * (structural_cleanliness_rate * 100)",
+      "limitation": "Automated composite indicator excluding metadata availability. Does NOT measure technical/factual correctness or pedagogical effectiveness."
+    }
+  },
+  "scores": {
+    "original": {
+      "dataset_completeness": 100.0,
+      "prompt_uniqueness": 100.0,
+      "completion_uniqueness": 100.0,
+      "language_consistency": 93.62,
+      "answer_length_adequacy": 68.92,
+      "topic_coverage": 83.53,
+      "metadata_availability": 0.0,
+      "overall_quality_indicator": 92.91
+    },
+    "improved": {
+      "dataset_completeness": 100.0,
+      "prompt_uniqueness": 100.0,
+      "completion_uniqueness": 100.0,
+      "language_consistency": 91.36,
+      "answer_length_adequacy": 99.6,
+      "topic_coverage": 83.35,
+      "metadata_availability": 100.0,
+      "overall_quality_indicator": 97.18
+    }
+  },
+  "comparison_table": [
+    {
+      "category": "Evaluation Score (0-100)",
+      "metric": "1. Dataset Completeness",
+      "original": 100.0,
+      "improved": 100.0,
+      "delta_improved_minus_original": 0.0,
+      "unit": "score"
+    },
+    {
+      "category": "Evaluation Score (0-100)",
+      "metric": "2. Prompt Uniqueness",
+      "original": 100.0,
+      "improved": 100.0,
+      "delta_improved_minus_original": 0.0,
+      "unit": "score"
+    },
+    {
+      "category": "Evaluation Score (0-100)",
+      "metric": "3. Completion Uniqueness",
+      "original": 100.0,
+      "improved": 100.0,
+      "delta_improved_minus_original": 0.0,
+      "unit": "score"
+    },
+    {
+      "category": "Evaluation Score (0-100)",
+      "metric": "4. Language Consistency",
+      "original": 93.62,
+      "improved": 91.36,
+      "delta_improved_minus_original": -2.26,
+      "unit": "score"
+    },
+    {
+      "category": "Evaluation Score (0-100)",
+      "metric": "5. Answer Length Adequacy",
+      "original": 68.92,
+      "improved": 99.6,
+      "delta_improved_minus_original": 30.68,
+      "unit": "score"
+    },
+    {
+      "category": "Evaluation Score (0-100)",
+      "metric": "6. Topic Coverage",
+      "original": 83.53,
+      "improved": 83.35,
+      "delta_improved_minus_original": -0.18,
+      "unit": "score"
+    },
+    {
+      "category": "Evaluation Score (0-100)",
+      "metric": "7. Metadata Availability",
+      "original": 0.0,
+      "improved": 100.0,
+      "delta_improved_minus_original": 100.0,
+      "unit": "score"
+    },
+    {
+      "category": "Evaluation Score (0-100)",
+      "metric": "8. Overall Automated Quality Indicator",
+      "original": 92.91,
+      "improved": 97.18,
+      "delta_improved_minus_original": 4.27,
+      "unit": "score"
+    },
+    {
+      "category": "Dataset Inspection",
+      "metric": "Total JSONL Lines",
+      "original": 1000,
+      "improved": 1000,
+      "delta_improved_minus_original": 0.0,
+      "unit": "count"
+    },
+    {
+      "category": "Dataset Inspection",
+      "metric": "Valid JSON Records",
+      "original": 1000,
+      "improved": 1000,
+      "delta_improved_minus_original": 0.0,
+      "unit": "count"
+    },
+    {
+      "category": "Dataset Inspection",
+      "metric": "Invalid JSON Records",
+      "original": 0,
+      "improved": 0,
+      "delta_improved_minus_original": 0.0,
+      "unit": "count"
+    },
+    {
+      "category": "Dataset Inspection",
+      "metric": "Missing/Empty Prompts",
+      "original": 0,
+      "improved": 0,
+      "delta_improved_minus_original": 0.0,
+      "unit": "count"
+    },
+    {
+      "category": "Dataset Inspection",
+      "metric": "Missing/Empty Completions",
+      "original": 0,
+      "improved": 0,
+      "delta_improved_minus_original": 0.0,
+      "unit": "count"
+    },
+    {
+      "category": "Dataset Inspection",
+      "metric": "Exact Duplicate Prompts",
+      "original": 0,
+      "improved": 0,
+      "delta_improved_minus_original": 0.0,
+      "unit": "count"
+    },
+    {
+      "category": "Dataset Inspection",
+      "metric": "Duplicate Completion Rate (%)",
+      "original": 0.0,
+      "improved": 0.0,
+      "delta_improved_minus_original": 0.0,
+      "unit": "%"
+    },
+    {
+      "category": "Length Statistics",
+      "metric": "Avg Prompt Length (chars)",
+      "original": 221.27,
+      "improved": 688.07,
+      "delta_improved_minus_original": 466.8,
+      "unit": "chars"
+    },
+    {
+      "category": "Length Statistics",
+      "metric": "Avg Completion Length (chars)",
+      "original": 5541.67,
+      "improved": 2482.34,
+      "delta_improved_minus_original": -3059.33,
+      "unit": "chars"
+    },
+    {
+      "category": "Length Statistics",
+      "metric": "Min Completion Length (chars)",
+      "original": 1118,
+      "improved": 446,
+      "delta_improved_minus_original": -672.0,
+      "unit": "chars"
+    },
+    {
+      "category": "Length Statistics",
+      "metric": "Max Completion Length (chars)",
+      "original": 9737,
+      "improved": 5359,
+      "delta_improved_minus_original": -4378.0,
+      "unit": "chars"
+    },
+    {
+      "category": "Language Analysis",
+      "metric": "Completion Telugu Char Share (%)",
+      "original": 45.04,
+      "improved": 56.81,
+      "delta_improved_minus_original": 11.77,
+      "unit": "%"
+    },
+    {
+      "category": "Language Analysis",
+      "metric": "Completion English/Latin Char Share (%)",
+      "original": 54.96,
+      "improved": 43.19,
+      "delta_improved_minus_original": -11.77,
+      "unit": "%"
+    },
+    {
+      "category": "Language Analysis",
+      "metric": "Bilingual Consistency Rate (%)",
+      "original": 94.5,
+      "improved": 90.6,
+      "delta_improved_minus_original": -3.9,
+      "unit": "%"
+    },
+    {
+      "category": "Language Analysis",
+      "metric": "Unintended Script or U+FFFD Records",
+      "original": 77,
+      "improved": 75,
+      "delta_improved_minus_original": -2.0,
+      "unit": "count"
+    },
+    {
+      "category": "Quality Checks",
+      "metric": "Incomplete Answer Records",
+      "original": 0,
+      "improved": 0,
+      "delta_improved_minus_original": 0.0,
+      "unit": "count"
+    },
+    {
+      "category": "Quality Checks",
+      "metric": "Repetitive Content Records",
+      "original": 75,
+      "improved": 20,
+      "delta_improved_minus_original": -55.0,
+      "unit": "count"
+    },
+    {
+      "category": "Quality Checks",
+      "metric": "Mean Prompt-Completion Lexical Recall",
+      "original": 0.6892,
+      "improved": 0.4075,
+      "delta_improved_minus_original": -0.2817,
+      "unit": "ratio"
+    },
+    {
+      "category": "Quality Checks",
+      "metric": "Relevance Pass Rate (>=0.20 recall, %)",
+      "original": 99.8,
+      "improved": 95.1,
+      "delta_improved_minus_original": -4.7,
+      "unit": "%"
+    },
+    {
+      "category": "Quality Checks",
+      "metric": "Excessively Lengthy (>4500 chars, %)",
+      "original": 73.9,
+      "improved": 1.3,
+      "delta_improved_minus_original": -72.6,
+      "unit": "%"
+    },
+    {
+      "category": "Quality Checks",
+      "metric": "Records With Fenced Code (%)",
+      "original": 92.8,
+      "improved": 79.2,
+      "delta_improved_minus_original": -13.6,
+      "unit": "%"
+    },
+    {
+      "category": "Quality Checks",
+      "metric": "Code Format Clean Rate (among fenced, %)",
+      "original": 98.71,
+      "improved": 99.49,
+      "delta_improved_minus_original": 0.78,
+      "unit": "%"
+    },
+    {
+      "category": "Topics & Metadata",
+      "metric": "Covered CS Taxonomy Topics",
+      "original": 10,
+      "improved": 10,
+      "delta_improved_minus_original": 0.0,
+      "unit": "count"
+    },
+    {
+      "category": "Topics & Metadata",
+      "metric": "Avg Extra Metadata Fields / Record",
+      "original": 0.0,
+      "improved": 5.0,
+      "delta_improved_minus_original": 5.0,
+      "unit": "count"
+    }
+  ]
+}

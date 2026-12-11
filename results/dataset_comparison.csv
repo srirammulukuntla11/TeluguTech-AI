@@ -1,0 +1,33 @@
+category,metric,original,improved,delta_improved_minus_original,unit
+Evaluation Score (0-100),1. Dataset Completeness,100.0,100.0,0.0,score
+Evaluation Score (0-100),2. Prompt Uniqueness,100.0,100.0,0.0,score
+Evaluation Score (0-100),3. Completion Uniqueness,100.0,100.0,0.0,score
+Evaluation Score (0-100),4. Language Consistency,93.62,91.36,-2.26,score
+Evaluation Score (0-100),5. Answer Length Adequacy,68.92,99.6,30.68,score
+Evaluation Score (0-100),6. Topic Coverage,83.53,83.35,-0.18,score
+Evaluation Score (0-100),7. Metadata Availability,0.0,100.0,100.0,score
+Evaluation Score (0-100),8. Overall Automated Quality Indicator,92.91,97.18,4.27,score
+Dataset Inspection,Total JSONL Lines,1000.0,1000.0,0.0,count
+Dataset Inspection,Valid JSON Records,1000.0,1000.0,0.0,count
+Dataset Inspection,Invalid JSON Records,0.0,0.0,0.0,count
+Dataset Inspection,Missing/Empty Prompts,0.0,0.0,0.0,count
+Dataset Inspection,Missing/Empty Completions,0.0,0.0,0.0,count
+Dataset Inspection,Exact Duplicate Prompts,0.0,0.0,0.0,count
+Dataset Inspection,Duplicate Completion Rate (%),0.0,0.0,0.0,%
+Length Statistics,Avg Prompt Length (chars),221.27,688.07,466.8,chars
+Length Statistics,Avg Completion Length (chars),5541.67,2482.34,-3059.33,chars
+Length Statistics,Min Completion Length (chars),1118.0,446.0,-672.0,chars
+Length Statistics,Max Completion Length (chars),9737.0,5359.0,-4378.0,chars
+Language Analysis,Completion Telugu Char Share (%),45.04,56.81,11.77,%
+Language Analysis,Completion English/Latin Char Share (%),54.96,43.19,-11.77,%
+Language Analysis,Bilingual Consistency Rate (%),94.5,90.6,-3.9,%
+Language Analysis,Unintended Script or U+FFFD Records,77.0,75.0,-2.0,count
+Quality Checks,Incomplete Answer Records,0.0,0.0,0.0,count
+Quality Checks,Repetitive Content Records,75.0,20.0,-55.0,count
+Quality Checks,Mean Prompt-Completion Lexical Recall,0.6892,0.4075,-0.2817,ratio
+Quality Checks,"Relevance Pass Rate (>=0.20 recall, %)",99.8,95.1,-4.7,%
+Quality Checks,"Excessively Lengthy (>4500 chars, %)",73.9,1.3,-72.6,%
+Quality Checks,Records With Fenced Code (%),92.8,79.2,-13.6,%
+Quality Checks,"Code Format Clean Rate (among fenced, %)",98.71,99.49,0.78,%
+Topics & Metadata,Covered CS Taxonomy Topics,10.0,10.0,0.0,count
+Topics & Metadata,Avg Extra Metadata Fields / Record,0.0,5.0,5.0,count

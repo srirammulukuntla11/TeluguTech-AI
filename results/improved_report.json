@@ -1,0 +1,685 @@
+{
+  "dataset_name": "improved",
+  "statistics": {
+    "dataset_name": "improved",
+    "file_path": "C:\\SRIRAM\\BTECH IARE\\PROJECTS\\ADAPTIVE DATASET CHALLENGE\\TeluguTech-AI\\datasets\\improved\\telugu_eng_cs_tutorials.jsonl",
+    "record_counts": {
+      "total_lines": 1000,
+      "valid_json_records": 1000,
+      "invalid_json_records": 0,
+      "valid_json_rate": 1.0,
+      "missing_or_empty_prompts": 0,
+      "missing_or_empty_completions": 0,
+      "non_empty_prompt_rate": 1.0,
+      "non_empty_completion_rate": 1.0,
+      "parse_errors": []
+    },
+    "schema_and_fields": {
+      "prompt_fields_detected": {
+        "enhanced_prompt": 1000
+      },
+      "completion_fields_detected": {
+        "enhanced_completion": 1000
+      },
+      "all_fields": {
+        "enhanced_prompt": {
+          "present_count": 1000,
+          "non_empty_count": 1000,
+          "types": {
+            "str": 1000
+          }
+        },
+        "enhanced_completion": {
+          "present_count": 1000,
+          "non_empty_count": 1000,
+          "types": {
+            "str": 1000
+          }
+        },
+        "checklist_total_score": {
+          "present_count": 1000,
+          "non_empty_count": 1000,
+          "types": {
+            "int": 1000
+          }
+        },
+        "checklist_max_score": {
+          "present_count": 1000,
+          "non_empty_count": 1000,
+          "types": {
+            "int": 1000
+          }
+        },
+        "checklist_markdown": {
+          "present_count": 1000,
+          "non_empty_count": 1000,
+          "types": {
+            "str": 1000
+          }
+        },
+        "checklist_reasoning": {
+          "present_count": 1000,
+          "non_empty_count": 1000,
+          "types": {
+            "str": 1000
+          }
+        },
+        "persona_injection": {
+          "present_count": 1000,
+          "non_empty_count": 1000,
+          "types": {
+            "str": 1000
+          }
+        }
+      }
+    },
+    "length_statistics": {
+      "prompt_chars": {
+        "count": 1000,
+        "min": 157,
+        "max": 13958,
+        "mean": 688.07,
+        "median": 635.0,
+        "std": 484.07,
+        "p10": 414.9,
+        "p25": 515.75,
+        "p75": 797.5,
+        "p90": 1007.3
+      },
+      "prompt_words": {
+        "count": 1000,
+        "min": 20,
+        "max": 1578,
+        "mean": 91.06,
+        "median": 84.0,
+        "std": 58.66,
+        "p10": 52.0,
+        "p25": 66.0,
+        "p75": 108.0,
+        "p90": 138.0
+      },
+      "completion_chars": {
+        "count": 1000,
+        "min": 446,
+        "max": 5359,
+        "mean": 2482.34,
+        "median": 2452.0,
+        "std": 783.78,
+        "p10": 1506.5,
+        "p25": 1916.5,
+        "p75": 2969.75,
+        "p90": 3453.1
+      },
+      "completion_words": {
+        "count": 1000,
+        "min": 59,
+        "max": 818,
+        "mean": 328.14,
+        "median": 318.0,
+        "std": 106.09,
+        "p10": 196.9,
+        "p25": 258.75,
+        "p75": 390.0,
+        "p90": 463.2
+      },
+      "completion_length_buckets": {
+        "3000-4499 (detailed)": 226,
+        "1500-2999 (moderate)": 665,
+        "500-1499 (concise)": 95,
+        "4500-5999 (long)": 13,
+        "1-499 (very short)": 1
+      }
+    },
+    "topic_distribution": {
+      "taxonomy_topic_count": 10,
+      "covered_taxonomy_topics": 10,
+      "normalized_topic_entropy": 0.667,
+      "primary_topic_counts": {
+        "Programming & Languages": 372,
+        "AI, ML & Data Science": 254,
+        "Databases & SQL": 203,
+        "Data Structures & Algorithms": 97,
+        "OS, Systems & Networking": 22,
+        "Other / General Tech": 15,
+        "Software Engineering & Testing": 11,
+        "Cloud, DevOps & MLOps": 9,
+        "CS Math & Theory": 8,
+        "Web & API Development": 7,
+        "Security & Cryptography": 2
+      },
+      "multi_label_topic_counts": {
+        "Programming & Languages": 723,
+        "AI, ML & Data Science": 299,
+        "Databases & SQL": 292,
+        "Data Structures & Algorithms": 240,
+        "OS, Systems & Networking": 236,
+        "Software Engineering & Testing": 57,
+        "CS Math & Theory": 49,
+        "Cloud, DevOps & MLOps": 42,
+        "Web & API Development": 35,
+        "Security & Cryptography": 20,
+        "Other / General Tech": 15
+      }
+    },
+    "metadata_analysis": {
+      "records_with_extra_metadata": 1000,
+      "records_with_extra_metadata_rate": 1.0,
+      "avg_extra_metadata_fields": 5.0,
+      "extra_field_counts": {
+        "checklist_total_score": 1000,
+        "checklist_max_score": 1000,
+        "checklist_markdown": 1000,
+        "checklist_reasoning": 1000,
+        "persona_injection": 1000
+      },
+      "persona_domain_distribution": {
+        "code": 706,
+        "technology": 191,
+        "science": 51,
+        "academic-education": 19,
+        "data-analysis-visualization": 18,
+        "math": 4,
+        "language": 4,
+        "career-workplace": 3,
+        "medical": 2,
+        "market-analysis": 1,
+        "art": 1
+      },
+      "checklist_score_summary": {
+        "records_with_checklist": 1000,
+        "mean_score": 28.63,
+        "mean_max_score": 28.9,
+        "mean_ratio": 0.9904,
+        "full_score_count": 816
+      }
+    }
+  },
+  "language_analysis": {
+    "prompt_language_distribution": {
+      "telugu_dominant": 416,
+      "bilingual_telugu_english": 264,
+      "english_only": 166,
+      "tenglish_romanized": 138,
+      "english_dominant_with_minimal_telugu": 15,
+      "telugu_only": 1
+    },
+    "completion_language_distribution": {
+      "bilingual_telugu_english": 915,
+      "telugu_dominant": 43,
+      "tenglish_romanized": 37,
+      "english_dominant_with_minimal_telugu": 4,
+      "english_only": 1
+    },
+    "prompt_char_share": {
+      "telugu_pct": 48.26,
+      "english_latin_pct": 51.68,
+      "other_pct": 0.07
+    },
+    "completion_char_share": {
+      "telugu_pct": 56.81,
+      "english_latin_pct": 43.19,
+      "other_pct": 0.01
+    },
+    "completion_telugu_presence_rate": 0.962,
+    "completion_english_presence_rate": 1.0,
+    "bilingual_consistency_count": 906,
+    "bilingual_consistency_rate": 0.906,
+    "unintended_content_and_encoding": {
+      "prompt_ufffd_records": 4,
+      "completion_ufffd_records": 6,
+      "prompt_unintended_script_records": 24,
+      "completion_unintended_script_records": 44,
+      "any_defect_records": 75,
+      "clean_script_rate": 0.925,
+      "prompt_unintended_scripts_doc_counts": {
+        "Devanagari": 11,
+        "Tamil": 5,
+        "Malayalam": 4,
+        "Thai": 2,
+        "Kannada": 2,
+        "CJK": 1,
+        "Arabic": 1,
+        "LATIN": 1,
+        "Gujarati": 1
+      },
+      "completion_unintended_scripts_doc_counts": {
+        "Devanagari": 16,
+        "CJK": 7,
+        "Malayalam": 6,
+        "Tamil": 5,
+        "Arabic": 4,
+        "Bengali": 3,
+        "Cyrillic": 3,
+        "Gujarati": 2,
+        "Hebrew": 1,
+        "Hangul": 1,
+        "GREEK": 1
+      },
+      "sample_flagged_records": [
+        {
+          "line_number": 2,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 6,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {}
+        },
+        {
+          "line_number": 6,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {
+            "Thai": 7
+          },
+          "completion_unintended_scripts": {}
+        },
+        {
+          "line_number": 25,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {
+            "Kannada": 1
+          },
+          "completion_unintended_scripts": {}
+        },
+        {
+          "line_number": 37,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Devanagari": 1
+          }
+        },
+        {
+          "line_number": 47,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 1,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {}
+        },
+        {
+          "line_number": 57,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {
+            "Devanagari": 1
+          },
+          "completion_unintended_scripts": {}
+        },
+        {
+          "line_number": 77,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Devanagari": 2
+          }
+        },
+        {
+          "line_number": 98,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "CJK": 3
+          }
+        },
+        {
+          "line_number": 101,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Bengali": 1
+          }
+        },
+        {
+          "line_number": 108,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Hebrew": 2
+          }
+        },
+        {
+          "line_number": 114,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Cyrillic": 4
+          }
+        },
+        {
+          "line_number": 135,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Gujarati": 1
+          }
+        },
+        {
+          "line_number": 136,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 11,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {}
+        },
+        {
+          "line_number": 168,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {
+            "CJK": 2
+          },
+          "completion_unintended_scripts": {}
+        },
+        {
+          "line_number": 193,
+          "prompt_ufffd": 0,
+          "completion_ufffd": 0,
+          "prompt_unintended_scripts": {},
+          "completion_unintended_scripts": {
+            "Gujarati": 1
+          }
+        }
+      ]
+    }
+  },
+  "duplicate_analysis": {
+    "prompts": {
+      "evaluated_non_empty_count": 1000,
+      "total_records": 1000,
+      "exact_unique_count": 1000,
+      "exact_duplicate_count": 0,
+      "exact_duplicate_rate": 0.0,
+      "exact_uniqueness_rate": 1.0,
+      "normalized_unique_count": 1000,
+      "normalized_duplicate_count": 0,
+      "normalized_duplicate_rate": 0.0,
+      "normalized_uniqueness_rate": 1.0,
+      "near_duplicate_pair_count": 0,
+      "sample_exact_duplicates": [],
+      "sample_normalized_duplicates": [],
+      "sample_near_duplicate_pairs": []
+    },
+    "completions": {
+      "evaluated_non_empty_count": 1000,
+      "total_records": 1000,
+      "exact_unique_count": 1000,
+      "exact_duplicate_count": 0,
+      "exact_duplicate_rate": 0.0,
+      "exact_uniqueness_rate": 1.0,
+      "normalized_unique_count": 1000,
+      "normalized_duplicate_count": 0,
+      "normalized_duplicate_rate": 0.0,
+      "normalized_uniqueness_rate": 1.0,
+      "near_duplicate_pair_count": 0,
+      "sample_exact_duplicates": [],
+      "sample_normalized_duplicates": [],
+      "sample_near_duplicate_pairs": []
+    }
+  },
+  "quality_checks": {
+    "disclaimer": "Automated quality checks evaluate structural completeness, Unicode script cleanliness, repetition, lexical relevance, verbosity thresholds, and code block formatting. They do NOT establish technical or factual accuracy; manual domain-expert review is required.",
+    "thresholds": {
+      "short_completion_chars": 150,
+      "excessive_length_chars": 4500,
+      "very_excessive_length_chars": 6000,
+      "low_relevance_recall_threshold": 0.2
+    },
+    "language_consistency": {
+      "bilingual_consistent_records": 906,
+      "bilingual_consistency_rate": 0.906,
+      "unintended_script_or_ufffd_records": 75,
+      "unintended_script_or_ufffd_rate": 0.075
+    },
+    "completeness_and_structure": {
+      "incomplete_answer_records": 0,
+      "incomplete_answer_rate": 0.0,
+      "incomplete_reasons": {},
+      "repetitive_content_records": 20,
+      "repetitive_content_rate": 0.02,
+      "structurally_clean_records": 980,
+      "structural_cleanliness_rate": 0.98
+    },
+    "length_and_verbosity": {
+      "excessively_lengthy_records": 13,
+      "excessively_lengthy_rate": 0.013,
+      "very_excessively_lengthy_records": 0,
+      "very_excessively_lengthy_rate": 0.0
+    },
+    "prompt_completion_relevance": {
+      "method": "Prompt non-stopword lexical term recall in completion",
+      "evaluable_records": 1000,
+      "mean_lexical_recall": 0.4075,
+      "low_relevance_records": 49,
+      "relevance_pass_rate": 0.951
+    },
+    "code_snippets_and_formatting": {
+      "records_with_fenced_code": 792,
+      "fenced_code_presence_rate": 0.792,
+      "records_with_any_code": 826,
+      "any_code_presence_rate": 0.826,
+      "total_fenced_blocks": 1225,
+      "language_tagged_block_rate": 0.9967,
+      "unclosed_fence_records": 0,
+      "code_format_clean_among_fenced_rate": 0.9949
+    },
+    "manual_review_flags_sample": [
+      {
+        "line_number": 2,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "# డేటాబేస్ నార్మలైజేషన్ (Database Normalization) వివరణ  డేటాబేస్ నార్మలైజేషన్ అనేది డేటాబేస్‌లోని డేటాను అసంగతులు (anoma",
+        "completion_length": 2342
+      },
+      {
+        "line_number": 6,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "# గ్రేడియంట్ బూస్టింగ్ (Gradient Boosting) విశ్లేషణ  దయచేసి క్రింది అంశాలనుครอบคลุมగా వివరించండి:  1. **వాస్తవ ప్రపంచ ఉద",
+        "completion_length": 3267
+      },
+      {
+        "line_number": 11,
+        "issues": [
+          "low_lexical_relevance(0.1786)"
+        ],
+        "prompt_preview": "Pythonలో 'List Comprehension' అంటే ఏమిటి? దీనికి సంబంధించిన ఒక సరళమైన ఉదాహరణను అందించండి. మీ వివరణను తెలుగు మరియు ఇంగ్లీ",
+        "completion_length": 1829
+      },
+      {
+        "line_number": 14,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "Python lo different types of plots (histogram, bar chart, box plot) create chesedam ela? Beginner level lo simple exampl",
+        "completion_length": 2638
+      },
+      {
+        "line_number": 18,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "# K-Means Clustering: Common Mistakes and Solutions  Please identify and explain the three most common mistakes made whe",
+        "completion_length": 4535
+      },
+      {
+        "line_number": 22,
+        "issues": [
+          "low_lexical_relevance(0.1867)"
+        ],
+        "prompt_preview": "# Role Act as an expert educator specializing in Artificial Intelligence for first-year engineering students.  # Task Ex",
+        "completion_length": 2218
+      },
+      {
+        "line_number": 25,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "# పైథాన డిక్షనరీలు (Python Dictionaries)  పైథానలో డిక్షనరీలు అంటే ఏమిటి, వాటిని ఎలా ఉపయోగించాలో వివరించండి.  దయచేసి మీ స",
+        "completion_length": 2526
+      },
+      {
+        "line_number": 27,
+        "issues": [
+          "low_lexical_relevance(0.1111)"
+        ],
+        "prompt_preview": "# Role You are an expert educator specializing in oral pedagogy and computer science fundamentals.  # Task Explain the c",
+        "completion_length": 1765
+      },
+      {
+        "line_number": 34,
+        "issues": [
+          "low_lexical_relevance(0.0833)"
+        ],
+        "prompt_preview": "# Task: Explain 'Concurrency' in Distributed Systems  ## Context You are an expert in distributed systems tasked with ex",
+        "completion_length": 1183
+      },
+      {
+        "line_number": 37,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "# విధి: పైథాన్‌లో 'ఇనహెరిటెన్స్' (Inheritance) భావనను వివరించండి  దయచేసి పైథాన్ ప్రోగ్రామింగ్‌లోని 'ఇనహెరిటెన్స్' (Inher",
+        "completion_length": 2462
+      },
+      {
+        "line_number": 45,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "# Python డేటా టైప్ కన్స్ట్రక్టర్ ఫంక్షన్‌లు (Data Type Constructor Functions)  Pythonలో నిర్దిష్ట డేటా టైప్‌లను సెట్ చేయ",
+        "completion_length": 3124
+      },
+      {
+        "line_number": 47,
+        "issues": [
+          "unintended_script_or_ufffd",
+          "repetitive_content"
+        ],
+        "prompt_preview": "# విషయం: జావాలో ఆక్సెస్ మోడిఫైయర్స్ (Access Modifiers)  జావా ప్రోగ్రామింగ్‌లో 'ఆక్సెస్ మోడిఫైయర్స్' అంటే ఏమిటి? కింది కీ",
+        "completion_length": 3072
+      },
+      {
+        "line_number": 53,
+        "issues": [
+          "low_lexical_relevance(0.1754)"
+        ],
+        "prompt_preview": "# Role You are an expert software engineer and educator specializing in the Play Framework and concurrency patterns.  # ",
+        "completion_length": 3439
+      },
+      {
+        "line_number": 57,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "# విషయం: కృత్రిమ మేధస్సులో సూపర్‌వైజ్డ్ లెర్నింగ్ (Supervised Learning)  దయచేసి క్రింది అంశాలను వివరించండి:  1. **నిర్వచ",
+        "completion_length": 1500
+      },
+      {
+        "line_number": 63,
+        "issues": [
+          "low_lexical_relevance(0.1475)"
+        ],
+        "prompt_preview": "# పాత్ర మీరు ఒక అనుభవజ్ఞుడైన జావా ప్రోగ్రామింగ్ బోధకుడు. మీరు సంక్లిష్టమైన భావనలను మొదటి సంవత్సర విద్యార్థులకు సులభంగా అ",
+        "completion_length": 3135
+      },
+      {
+        "line_number": 76,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "# Task: Neural Network Output Layer Design for House Price Prediction  ## Context You are assisting a beginner in buildi",
+        "completion_length": 3078
+      },
+      {
+        "line_number": 77,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "నీవు SQLలో 'INDEXING' (ఇండెక్సింగ్) భావనను వివరించాలి. ప్రధానంగా, ఇండెక్స్‌లు (Indexes) డేటాబేస్ క్వెరీ పర్ఫార్మెన్స్‌ను",
+        "completion_length": 3431
+      },
+      {
+        "line_number": 86,
+        "issues": [
+          "low_lexical_relevance(0.1)"
+        ],
+        "prompt_preview": "Adopting the adaptive nature of oral traditions for learning, introduce the concept of a 'loop' in Python to a novice. Y",
+        "completion_length": 1363
+      },
+      {
+        "line_number": 97,
+        "issues": [
+          "repetitive_content"
+        ],
+        "prompt_preview": "# Role Act as an expert SQL tutor specializing in teaching beginners. Your tone should be encouraging, clear, and access",
+        "completion_length": 3391
+      },
+      {
+        "line_number": 98,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "# Task: Explain Java Multithreading in English and Telugu  Please provide a comprehensive explanation of **Multithreadin",
+        "completion_length": 3276
+      },
+      {
+        "line_number": 101,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "నాకు రెండు వేరియబుల్స్ (variables) విలువలను మార్చుకోవడానికి (swap) ఒక జనరిక్ మెథడ్ (Generic Method) రాయండి. ఈ మెథడ్ inte",
+        "completion_length": 2913
+      },
+      {
+        "line_number": 108,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "# బబుల్ సార్ట్ (Bubble Sort) అల్గారిథమ్ విశ్లేషణ  దయచేసి 'Bubble Sort' అల్గారిథమ్ ఎలా పనిచేస్తుందో కింది అంశాలను పాటిస్త",
+        "completion_length": 2176
+      },
+      {
+        "line_number": 114,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "Explain the concept of 'string manipulation' in Python using simple English and natural Telugu. Focus on decoding nuance",
+        "completion_length": 3164
+      },
+      {
+        "line_number": 135,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "# పని: పైథాన్ లిస్ట్ మెథడ్‌ల వివరణ  కింది ప్రశ్నకు సమాధానం ఇవ్వండి: \"Explain the difference between 'append()' and 'exte",
+        "completion_length": 2656
+      },
+      {
+        "line_number": 136,
+        "issues": [
+          "unintended_script_or_ufffd"
+        ],
+        "prompt_preview": "# విషయం: ప్రోగ్రామింగ్‌లో రికర్షన్ (Recursion)  దయచేసి ప్రోగ్రామింగ్‌లో 'రికర్షన్' అనే భావనను స్పష్టంగా వివరించండి. మీ వ",
+        "completion_length": 2004
+      }
+    ]
+  },
+  "evaluation_scores": {
+    "dataset_completeness": 100.0,
+    "prompt_uniqueness": 100.0,
+    "completion_uniqueness": 100.0,
+    "language_consistency": 91.36,
+    "answer_length_adequacy": 99.6,
+    "topic_coverage": 83.35,
+    "metadata_availability": 100.0,
+    "overall_quality_indicator": 97.18
+  }
+}
