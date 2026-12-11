@@ -1,6 +1,11 @@
 # TeluguTech AI — Bilingual Technical Learning Assistant
 
-**TeluguTech AI** is an AI-powered bilingual (**Telugu–English**) technical learning assistant built for beginner engineering students (Diploma, B.Tech, and CS newcomers) as part of the **Adaption Dataset Challenge**. It combines a systematically evaluated and Adaption-improved bilingual Computer Science tutorial dataset with lightweight Retrieval-Augmented Generation (RAG) and the Gemini API.
+**TeluguTech AI** is a bilingual Telugu–English technical learning assistant for beginner engineering students, powered by the Adaption-improved CS tutorials dataset and a Gemini-based Retrieval-Augmented Generation (RAG) system.
+
+## Live Demo
+
+- **Live Application:** https://telugu-tech-ai.vercel.app/
+- **GitHub Repository:** https://github.com/srirammulukuntla11/TeluguTech-AI
 
 ---
 
@@ -62,8 +67,8 @@ TeluguTech AI addresses this with a two-part engineering approach:
 
 ## 7. Adaption Dataset Creation & Improvement Workflow
 
-- **Original Dataset (`datasets/original/telugu_eng_cs_instructions.jsonl`):** `1,000` bilingual CS instruction–completion pairs created using **Adaption** (`enhanced_prompt`, `enhanced_completion`).
-- **Improved Dataset (`datasets/improved/telugu_eng_cs_tutorials.jsonl`):** `1,000` bilingual CS tutorial pairs produced using **Adaption**, featuring more concise beginner-friendly explanations (`avg 2,482.34` chars vs. `5,541.67` chars) alongside quality-checklist and persona metadata (`checklist_total_score`, `checklist_max_score`, `checklist_markdown`, `checklist_reasoning`, `persona_injection`).
+- **[Original Dataset](datasets/original/telugu_eng_cs_instructions.jsonl):** `1,000` bilingual CS instruction–completion pairs created using **Adaption** (`enhanced_prompt`, `enhanced_completion`).
+- **[Improved Dataset](datasets/improved/telugu_eng_cs_tutorials.jsonl):** `1,000` bilingual CS tutorial pairs produced using **Adaption**, featuring more concise beginner-friendly explanations (`avg 2,482.34` chars vs. `5,541.67` chars) alongside quality-checklist and persona metadata (`checklist_total_score`, `checklist_max_score`, `checklist_markdown`, `checklist_reasoning`, `persona_injection`).
 - **Manual Audit & Cleaning Plan (`results/manual_audit.md`, `results/flagged_records.csv`, `results/dataset_cleaning_plan.md`):** Both datasets were audited without modification, flagging `792` records (`544` Original, `248` Improved) for review and documenting a phased Type A/B/C cleaning plan while keeping source JSONL files strictly untouched.
 
 ---
@@ -93,7 +98,7 @@ Student Query (Telugu / English / Tenglish)
 
 ## 9. Before-and-After Evaluation Results
 
-Both datasets (`1,000` records each) were evaluated identically using [evaluation/main.py](evaluation/main.py).
+Both datasets (`1,000` records each) were evaluated identically using [evaluation/main.py](evaluation/main.py) across completeness, exact/near-duplicate rates, Telugu Unicode & unintended-script analysis, prompt–completion lexical recall, length adequacy, topic coverage, and code block formatting (see [Evaluation Summary](results/evaluation_summary.md)).
 
 > **Important Note:** The `92.91 → 97.18` score below is an **overall automated quality indicator** (measuring structural completeness, uniqueness, script cleanliness, length adequacy, lexical overlap, and formatting)—**not** model accuracy or verified technical correctness. **No model training or fine-tuning was performed.**
 
