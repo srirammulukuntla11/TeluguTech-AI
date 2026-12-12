@@ -137,11 +137,7 @@ Both datasets (`1,000` records each) were evaluated identically using [evaluatio
 
 ## 11. Application Screenshots
 
-*(Screenshots of the live web UI have not been captured in the repository yet. Replace the placeholders below after running locally or deploying to Vercel.)*
-
-- **[Placeholder] Desktop View — Welcome Screen & Suggested Questions:** `docs/screenshots/desktop-home.png` *(pending capture)*
-- **[Placeholder] Bilingual Chat Response & Code Formatting:** `docs/screenshots/bilingual-chat.png` *(pending capture)*
-- **[Placeholder] Mobile View (Responsive Layout):** `docs/screenshots/mobile-view.png` *(pending capture)*
+Static UI screenshot files are not stored in this repository. You can test the live interface at https://telugu-tech-ai.vercel.app/ or watch the recorded walkthrough in [submission_materials/TeluguTech_AI_Demo.mp4](submission_materials/TeluguTech_AI_Demo.mp4).
 
 ---
 
@@ -264,6 +260,13 @@ TeluguTech-AI/
 
 ## 17. Credits & Dataset Source / Licence Information
 
-- **Dataset Creation & Improvement:** Both `datasets/original/telugu_eng_cs_instructions.jsonl` and `datasets/improved/telugu_eng_cs_tutorials.jsonl` were produced using **Adaption** for the Adaption Dataset Challenge.
+- **Dataset Source:** Both [`datasets/original/telugu_eng_cs_instructions.jsonl`](datasets/original/telugu_eng_cs_instructions.jsonl) (original instruction–response dataset) and [`datasets/improved/telugu_eng_cs_tutorials.jsonl`](datasets/improved/telugu_eng_cs_tutorials.jsonl) (improved tutorial dataset) were created and refined using **Adaption** for the Adaption Dataset Challenge.
+- **Licence Status:** No formal licence has been assigned to the code or datasets in this repository yet (no `LICENSE` file or third-party dataset licence is declared). Do not redistribute the datasets without permission from the repository owner unless a licence is explicitly added.
 - **LLM & Web Frameworks:** Powered at inference time by the Google Gemini API (`@google/genai`), Next.js, React, and Tailwind CSS.
-- **Licence Status:** No standalone `LICENSE` file or external third-party dataset licence is declared in this repository; please contact the repository owner before redistributing the datasets externally.
+
+---
+
+## 18. Submission Materials
+
+1. [Before-and-After Evaluation Report](submission_materials/TeluguTech_AI_Before_After_Evaluation.pdf)
+2. [Demo Video](submission_materials/TeluguTech_AI_Demo.mp4)
