@@ -1,0 +1,269 @@
+# TeluguTech AI — Bilingual Technical Learning Assistant
+
+**TeluguTech AI** is a bilingual Telugu–English technical learning assistant for beginner engineering students, powered by the Adaption-improved CS tutorials dataset and a Gemini-based Retrieval-Augmented Generation (RAG) system.
+
+## Live Demo
+
+- **Live Application:** https://telugu-tech-ai.vercel.app/
+- **GitHub Repository:** https://github.com/srirammulukuntla11/TeluguTech-AI
+
+---
+
+## 1. Project Overview
+
+TeluguTech AI helps beginners understand core programming and computer science concepts in **Telugu (`తెలుగు`)**, **English**, and **Tenglish (Telugu–English mixed)** across Python, Java, SQL & Databases, Data Structures & Algorithms (DSA), Artificial Intelligence (AI), and Machine Learning (ML).
+
+Rather than fine-tuning or training a custom model, the project focuses on **dataset quality engineering, reproducible bilingual dataset evaluation, manual quality auditing, and grounded retrieval-augmented generation (RAG)**.
+
+---
+
+## 2. Problem Statement
+
+Beginner undergraduate and diploma engineering students from Telugu-speaking backgrounds often struggle with:
+- Technical learning resources written solely in dense English jargon.
+- General-purpose LLM answers that mix unintended foreign scripts, use unnatural machine-translated Telugu, or omit beginner-friendly examples and runnable code.
+- Overly verbose explanations (often 5,000–9,000+ characters) that overwhelm first-time learners.
+
+---
+
+## 3. Solution
+
+TeluguTech AI addresses this with a two-part engineering approach:
+1. **Dataset Improvement & Transparent Evaluation (`datasets/`, `evaluation/`, `results/`):** Compared an Adaption-created original instruction dataset (`1,000` records) against an Adaption-improved tutorial dataset (`1,000` records) using identical automated inspection, Unicode/script checks, duplicate detection, quality heuristics, and a manual audit + cleaning plan.
+2. **Dataset-Driven Bilingual Web Assistant (`assistant/`):** A responsive Next.js + TypeScript + Tailwind CSS application that retrieves the top relevant tutorials from `datasets/improved/telugu_eng_cs_tutorials.jsonl` using language-aware BM25 scoring and grounds Gemini responses on the server.
+
+---
+
+## 4. Key Features
+
+- **Multilingual Student Input & Output:** Supports Telugu Unicode script (`తెలుగు`), simple English, and natural Tenglish, with an in-app language preference selector (`Auto`, `Bilingual`, `Telugu Script Focus`, `Tenglish Mixed`, `Simple English`).
+- **Core CS Subject Coverage:** Python, Java, SQL & Databases, Data Structures & Algorithms, AI, and Machine Learning.
+- **Language-Aware Bilingual RAG:** Prioritizes matching programming languages (Java, Python, SQL), expands bilingual CS synonyms (e.g., `లూప్` ↔ `loop`, `జాయిన్` ↔ `join`, `ఇన్‌హెరిటెన్స్` ↔ `inheritance`), and penalizes cross-language mismatches.
+- **Honest Out-of-Scope Handling:** When no close tutorial match exists in the improved dataset, the assistant explicitly states that the topic is not covered by the retrieved learning materials and answers using general CS knowledge.
+- **Clean Student-Facing UI:** Minimal header, welcome guide, 5 suggested starter questions, formatted code blocks with copy button, expandable `"View sources"` note, and mobile/desktop responsiveness.
+- **Reproducible Evaluation & Audit Suite:** Modular Python pipeline generating JSON/CSV/Markdown reports, multi-panel visualization charts, a flagged-record register, and a non-double-counted cleaning plan.
+
+---
+
+## 5. Technology Stack
+
+- **Frontend & Web App:** Next.js (App Router), React, TypeScript, Tailwind CSS, Lucide Icons
+- **AI Generation:** Google Gemini API via `@google/genai` (`gemini-3.5-flash-lite` default, server-side only)
+- **Retrieval Engine:** Custom in-memory UTF-8 JSONL parser + BM25 & bilingual synonym scorer (no external vector DB or paid infrastructure)
+- **Dataset Evaluation & Audit:** Python 3, `pandas`, `matplotlib`, `numpy`
+- **Deployment Target:** Vercel (Serverless Node.js runtime)
+
+---
+
+## 6. How TeluguTech AI Works
+
+1. A student asks a question in Telugu, English, or Tenglish (or clicks a suggested question card).
+2. The frontend sends the request to the server-side `POST /api/chat` route.
+3. The retriever searches the cached `1,000` records from `datasets/improved/telugu_eng_cs_tutorials.jsonl` and selects up to `3` relevant tutorials.
+4. Bounded excerpts from the retrieved tutorials (or an explicit no-match notice) and the student's question are passed to Gemini on the server using `GEMINI_API_KEY`.
+5. Gemini produces a beginner-friendly bilingual explanation formatted with definitions, step-by-step examples, and fenced code blocks where relevant.
+
+---
+
+## 7. Adaption Dataset Creation & Improvement Workflow
+
+- **[Original Dataset](datasets/original/telugu_eng_cs_instructions.jsonl):** `1,000` bilingual CS instruction–completion pairs created using **Adaption** (`enhanced_prompt`, `enhanced_completion`).
+- **[Improved Dataset](datasets/improved/telugu_eng_cs_tutorials.jsonl):** `1,000` bilingual CS tutorial pairs produced using **Adaption**, featuring more concise beginner-friendly explanations (`avg 2,482.34` chars vs. `5,541.67` chars) alongside quality-checklist and persona metadata (`checklist_total_score`, `checklist_max_score`, `checklist_markdown`, `checklist_reasoning`, `persona_injection`).
+- **Manual Audit & Cleaning Plan (`results/manual_audit.md`, `results/flagged_records.csv`, `results/dataset_cleaning_plan.md`):** Both datasets were audited without modification, flagging `792` records (`544` Original, `248` Improved) for review and documenting a phased Type A/B/C cleaning plan while keeping source JSONL files strictly untouched.
+
+---
+
+## 8. Dataset-Driven Retrieval (RAG) Architecture
+
+```
+Student Query (Telugu / English / Tenglish)
+        │
+        ▼
+  POST /api/chat  (Next.js Server Route)
+        │
+        ├──► dataset.ts: Cached UTF-8 JSONL Loader
+        │      └─► datasets/improved/telugu_eng_cs_tutorials.jsonl (1,000 records)
+        │
+        ├──► retrieval.ts: Language-Aware BM25 + Bilingual Synonym Retriever
+        │      ├─► Tokenizes English, Telugu Unicode, Tenglish & removes boilerplate
+        │      ├─► Applies Java / Python / SQL match bonuses & cross-language penalties
+        │      └─► Selects top 3 bounded excerpts + hasRelevantSupport flag
+        │
+        └──► gemini.ts: @google/genai (Server-Only, GEMINI_API_KEY)
+               ├─► Grounded in retrieved examples when hasRelevantSupport = true
+               └─► Explicitly notes general CS knowledge when hasRelevantSupport = false
+```
+
+---
+
+## 9. Before-and-After Evaluation Results
+
+Both datasets (`1,000` records each) were evaluated identically using [evaluation/main.py](evaluation/main.py) across completeness, exact/near-duplicate rates, Telugu Unicode & unintended-script analysis, prompt–completion lexical recall, length adequacy, topic coverage, and code block formatting (see [Evaluation Summary](results/evaluation_summary.md)).
+
+> **Important Note:** The `92.91 → 97.18` score below is an **overall automated quality indicator** (measuring structural completeness, uniqueness, script cleanliness, length adequacy, lexical overlap, and formatting)—**not** model accuracy or verified technical correctness. **No model training or fine-tuning was performed.**
+
+| Category | Metric | Original | Improved | Delta (Imp - Orig) |
+|---|---|---:|---:|---:|
+| Score (0–100) | 1. Dataset Completeness | 100.00 | 100.00 | +0.00 |
+| Score (0–100) | 2. Prompt Uniqueness | 100.00 | 100.00 | +0.00 |
+| Score (0–100) | 3. Completion Uniqueness | 100.00 | 100.00 | +0.00 |
+| Score (0–100) | 4. Language Consistency | 93.62 | 91.36 | -2.26 |
+| Score (0–100) | 5. Answer Length Adequacy | 68.92 | 99.60 | +30.68 |
+| Score (0–100) | 6. Topic Coverage | 83.53 | 83.35 | -0.18 |
+| Score (0–100) | 7. Metadata Availability *(schema only)* | 0.00 | 100.00 | +100.00 |
+| Score (0–100) | **8. Overall Automated Quality Indicator** | **92.91** | **97.18** | **+4.27** |
+| Inspection | Avg Completion Length (chars) | 5,541.67 | 2,482.34 | -3,059.33 |
+| Inspection | Excessively Lengthy (`> 4,500` chars) | 73.90% | 1.30% | -72.60% |
+| Language | Bilingual Consistency Rate | 94.50% | 90.60% | -3.90% |
+| Language | Unintended Script or `U+FFFD` Records | 77 | 75 | -2 |
+| Quality | Repetitive Content Records | 75 | 20 | -55 |
+| Quality | Prompt–Completion Lexical Recall (`>= 0.20`) | 99.80% | 95.10% | -4.70% |
+| Code | Records With Fenced Code | 92.80% | 79.20% | -13.60% |
+| Code | Code Format Clean Rate (among fenced) | 98.71% | 99.49% | +0.78% |
+
+![Dataset Comparison Chart](results/dataset_comparison.png)
+
+---
+
+## 10. Evaluation Limitations
+
+1. **No Automated Technical Accuracy Verification:** Structural checks, delimiter balance, and `checklist_total_score` metadata do not verify whether code compiles or whether CS concepts are explained accurately (`65` Improved records scored `100%` on `checklist_total_score` despite containing `U+FFFD` or foreign-script leakage).
+2. **Unicode & Foreign-Script Leakage Remains:** Both datasets still contain `U+FFFD` replacement characters (`5` Original, `10` Improved) and unintended script leakage (`72` Original, `65` Improved) documented in [results/manual_audit.md](results/manual_audit.md).
+3. **Persona & Domain Metadata Artifacts:** In the Improved dataset, `975/1,000` `persona_injection` fields inject fabricated age/experience or location details, and `11` specify non-CS domains (`medical`, `art`, `market-analysis`, `career-workplace`, `language`); these metadata fields are ignored by the assistant's runtime retriever.
+4. **Lexical Relevance Dilution:** Word-overlap recall underestimates relevance on long boilerplate-wrapped prompts or cross-script English-to-Telugu explanations (`39` of `49` Improved low-recall flags were verified as semantically on-topic).
+5. **Heuristic Length & Code Checks:** The `800–4,000` character adequacy band is a heuristic for beginner study guides, and `136` fewer Improved records include fenced code blocks (`27` of `250` topic-matched pairs omitted fenced code present in Original).
+
+---
+
+## 11. Application Screenshots
+
+*(Screenshots of the live web UI have not been captured in the repository yet. Replace the placeholders below after running locally or deploying to Vercel.)*
+
+- **[Placeholder] Desktop View — Welcome Screen & Suggested Questions:** `docs/screenshots/desktop-home.png` *(pending capture)*
+- **[Placeholder] Bilingual Chat Response & Code Formatting:** `docs/screenshots/bilingual-chat.png` *(pending capture)*
+- **[Placeholder] Mobile View (Responsive Layout):** `docs/screenshots/mobile-view.png` *(pending capture)*
+
+---
+
+## 12. Local Installation and Setup
+
+### A. Run the Web Assistant (`assistant/`)
+
+```bash
+cd assistant
+npm install
+cp .env.example .env.local
+```
+
+Add your Gemini API key to `assistant/.env.local`, then start the dev server:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser.
+
+### B. Run Dataset Evaluation & Manual Audit (`evaluation/`)
+
+From the repository root:
+
+```bash
+pip install -r requirements.txt
+python evaluation/main.py
+python evaluation/manual_audit.py
+```
+
+---
+
+## 13. Gemini API Configuration
+
+1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/).
+2. Copy `assistant/.env.example` to `assistant/.env.local` and set:
+   ```env
+   GEMINI_API_KEY=your_actual_gemini_api_key
+   ```
+3. Optional: override the model via `GEMINI_MODEL` (defaults to `gemini-3.5-flash-lite`, with fallback to `gemini-3.5-flash` and `gemini-3.8-flash` on `404`/`503`).
+4. `GEMINI_API_KEY` is read exclusively on the server (`assistant/src/lib/gemini.ts`) and is excluded from Git via `.gitignore`.
+
+---
+
+## 14. Vercel Deployment Instructions
+
+1. Import `https://github.com/srirammulukuntla11/TeluguTech-AI` in **Vercel → Add New Project**.
+2. Under **Project Settings → General**:
+   - Set **Root Directory** to `assistant`.
+   - Enable **"Include source files outside of the Root Directory in the Build Step"** so `assistant/next.config.ts` (`outputFileTracingIncludes`) bundles `../datasets/improved/telugu_eng_cs_tutorials.jsonl` for `/api/chat` and `/api/health` without exposing it under `public/`.
+3. Under **Project Settings → Environment Variables**, add `GEMINI_API_KEY`.
+4. Click **Deploy**, then verify `/api/health` returns `{"status":"ok","validRecords":1000,"geminiConfigured":true}`.
+
+---
+
+## 15. Project Folder Structure
+
+```text
+TeluguTech-AI/
+├── assistant/                              # Next.js App Router web application
+│   ├── public/                             # Static SVG assets (dataset is NOT in public/)
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── api/
+│   │   │   │   ├── chat/route.ts           # Server-side RAG + Gemini chat endpoint
+│   │   │   │   └── health/route.ts         # Dataset & config status check
+│   │   │   ├── globals.css
+│   │   │   ├── layout.tsx
+│   │   │   └── page.tsx
+│   │   ├── components/
+│   │   │   ├── MarkdownRenderer.tsx        # Markdown + fenced code block renderer
+│   │   │   └── TeluguTechApp.tsx           # Student-facing bilingual chat UI
+│   │   └── lib/
+│   │       ├── dataset.ts                  # Safe UTF-8 JSONL parser & cache
+│   │       ├── gemini.ts                   # Server-only @google/genai client
+│   │       └── retrieval.ts                # Language-aware BM25 + bilingual retriever
+│   ├── tests/
+│   │   └── verify-rag.ts                   # Parser & retrieval regression test suite
+│   ├── .env.example
+│   ├── next.config.ts
+│   ├── package.json
+│   └── README.md
+├── datasets/
+│   ├── original/
+│   │   └── telugu_eng_cs_instructions.jsonl
+│   └── improved/
+│       └── telugu_eng_cs_tutorials.jsonl
+├── evaluation/                             # Python dataset evaluation & audit scripts
+│   ├── comparison.py
+│   ├── dataset_loader.py
+│   ├── dataset_statistics.py
+│   ├── duplicate_analysis.py
+│   ├── language_analysis.py
+│   ├── main.py
+│   ├── manual_audit.py
+│   └── quality_checks.py
+├── results/                                # Verified evaluation & audit outputs
+│   ├── dataset_cleaning_plan.md
+│   ├── dataset_comparison.csv
+│   ├── dataset_comparison.json
+│   ├── dataset_comparison.png
+│   ├── evaluation_summary.md
+│   ├── flagged_records.csv
+│   ├── improved_report.json
+│   ├── manual_audit.md
+│   └── original_report.json
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
+
+---
+
+## 16. Team Members
+
+- **Sriram Mulukuntla** (`@srirammulukuntla11`) — Solo Developer (Dataset evaluation, manual audit, RAG retrieval engine, full-stack Next.js & Gemini integration)
+
+---
+
+## 17. Credits & Dataset Source / Licence Information
+
+- **Dataset Creation & Improvement:** Both `datasets/original/telugu_eng_cs_instructions.jsonl` and `datasets/improved/telugu_eng_cs_tutorials.jsonl` were produced using **Adaption** for the Adaption Dataset Challenge.
+- **LLM & Web Frameworks:** Powered at inference time by the Google Gemini API (`@google/genai`), Next.js, React, and Tailwind CSS.
+- **Licence Status:** No standalone `LICENSE` file or external third-party dataset licence is declared in this repository; please contact the repository owner before redistributing the datasets externally.
