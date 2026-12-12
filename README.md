@@ -246,6 +246,7 @@ TeluguTech-AI/
 │   ├── manual_audit.md
 │   └── original_report.json
 ├── .gitignore
+├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
@@ -260,8 +261,11 @@ TeluguTech-AI/
 
 ## 17. Credits & Dataset Source / Licence Information
 
-- **Dataset Source:** Both [`datasets/original/telugu_eng_cs_instructions.jsonl`](datasets/original/telugu_eng_cs_instructions.jsonl) (original instruction–response dataset) and [`datasets/improved/telugu_eng_cs_tutorials.jsonl`](datasets/improved/telugu_eng_cs_tutorials.jsonl) (improved tutorial dataset) were created and refined using **Adaption** for the Adaption Dataset Challenge.
-- **Licence Status:** No formal licence has been assigned to the code or datasets in this repository yet (no `LICENSE` file or third-party dataset licence is declared). Do not redistribute the datasets without permission from the repository owner unless a licence is explicitly added.
+- **Original Dataset Source:** [`datasets/original/telugu_eng_cs_instructions.jsonl`](datasets/original/telugu_eng_cs_instructions.jsonl) was created using **Adaption** for the Adaption Dataset Challenge.
+- **Improved Dataset Source:** [`datasets/improved/telugu_eng_cs_tutorials.jsonl`](datasets/improved/telugu_eng_cs_tutorials.jsonl) was improved using **Adaption** for the Adaption Dataset Challenge.
+- **Code Licence:** Original project source code in this repository is licensed under the **MIT License** (see [`LICENSE`](LICENSE)).
+- **Dataset Licence Status:** No blanket licence is currently assigned to the complete datasets (there is no `datasets/LICENSE` file). A blanket permissive licence such as CC BY 4.0 has not been applied across the full datasets pending verification of all underlying Adaption/model/seed terms and third-party excerpts.
+- **Third-Party Content & Restrictions:** **Original record `#521`** (`datasets/original/telugu_eng_cs_instructions.jsonl`) and **Improved record `#347`** (`datasets/improved/telugu_eng_cs_tutorials.jsonl`) contain or summarize the third-party **Bactrian-X** dataset card (`https://github.com/mbzuai-nlp/Bactrian-X`), which carries a **Creative Commons NonCommercial (`CC BY-NC 4.0`)** restriction. The identified Bactrian-X-derived material is subject to the upstream CC BY-NC 4.0 licence. Other applicable third-party and source-platform terms must also be respected.
 - **LLM & Web Frameworks:** Powered at inference time by the Google Gemini API (`@google/genai`), Next.js, React, and Tailwind CSS.
 
 ---
